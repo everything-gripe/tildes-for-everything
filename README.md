@@ -19,6 +19,16 @@ To get started with Tildes for Everything, follow these steps:
 3. Start the development server: `npm run start:dev`
 4. Access Tildes through the Everything middleware by constructing the request URL in the format: `https://everything.gripe/user/localhost:3000:<username>`
 
+## Configuration
+
+| Variable | Description |
+| --- | --- |
+| `TILDES_API_BASE` | Origin for Tildes beta JSON API (default: `https://tildes.z.gripe`). Paths are requested under `/api/beta/...`. |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | Sent as `x-vercel-protection-bypass` only when calling `*.gripe` or `*.vercel.app` upstream hosts. |
+| `EVERYTHING_SERVICE_ORIGIN` | Public base URL used in self-post links (defaults to `https://tildes.z.gripe` or `VERCEL_URL`). |
+
+The adapter targets the [Tildes beta OpenAPI schema](https://gitlab.com/tildes/tildes/-/blob/develop-1.102/tildes/openapi_beta.yaml) (`/api/beta/topics`, `/api/beta/topic/{id}`, `/api/beta/user/...`).
+
 ## Contributing
 
 Contributions are welcome! If you would like to contribute to Tildes for Everything, please follow the guidelines outlined in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -3,10 +3,22 @@
     "source": "/r/:subreddit/comments/:path*",
     "destination": "/comments/:path*?subreddit=:subreddit"
   }, {
+    "source": "/r/:group/:path*",
+    "destination": "/:path*?group=:group"
+  }, {
     "source": "/u/:path*",
     "destination": "/user/:path*"
   }, {
+    "source": "/subreddits/search",
+    "destination": "/search?type=sr"
+  }, {
+    "source": "/users/search",
+    "destination": "/search?type=user"
+  }, {
     "source": "/:path*.json",
+    "destination": "/:path*"
+  }, {
+    "source": "/:path*/.json",
     "destination": "/:path*"
   }, {
     "source": "/:path*",
