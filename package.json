@@ -1,6 +1,6 @@
 {
   "name": "tildes-for-everything",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Connect with the Tildes site seamlessly through the Everything middleware. Simplify integration and streamline API access with Tildes for Everything.",
   "type": "module",
   "main": "lib/index.js",
@@ -12,7 +12,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "everything-sdk": "^0.5.3",
+    "cheerio": "^1.0.0",
+    "everything-sdk": "file:./vendor/everything-sdk",
     "node-html-markdown": "^1.3.0"
   }
 }
