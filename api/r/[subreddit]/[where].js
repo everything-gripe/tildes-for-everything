@@ -1,9 +1,13 @@
-﻿import {getPosts} from "../../tildes";
+﻿import handler from '../../util.js'
 
-export default async function (request, response) {
-    const subreddit = request.query.subreddit
+export default handler(async function (request, response, service) {
     const limit = Number(request.query.limit ?? 25)
-    const list = await getPosts(limit, subreddit);
-
-    response.send(list)
-}
+    return service.getPosts({
+        limit,
+        page: request.query.after,
+        before: request.query.before,
+        sort: request.query.where,
+        secondarySort: request.query.t,
+        group: request.query.subreddit,
+    })
+})
