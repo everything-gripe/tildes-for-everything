@@ -1,4 +1,4 @@
-import {Unimplemented} from 'everything-sdk'
+import {Unimplemented} from '../lib/sdk.js'
 import TildesService from '../lib/index.js'
 
 /**

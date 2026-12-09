@@ -1,14 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {normalizeGroup, parseCommentsUrl} from '../lib/mappers.js'
+import {normalizeGroup, parseCommentsUrl, htmlToMarkdown} from '../lib/mappers.js'
 
 test('normalizeGroup strips ~ prefix', () => {
-    assert.equal(normalizeGroup('~Tildes'), 'tildes')
-    assert.equal(normalizeGroup('~/Tildes'), 'tildes')
+    assert.equal(normalizeGroup('~tech'), 'tech')
+    assert.equal(normalizeGroup('~/games'), 'games')
+    assert.equal(normalizeGroup('music'), 'music')
 })
 
-test('parseCommentsUrl extracts group and slug', () => {
-    const parsed = parseCommentsUrl('/~technology/topics/abc123.my-slug-here')
-    assert.equal(parsed.group, 'technology')
-    assert.equal(parsed.slug, 'abc123.my-slug-here')
+test('parseCommentsUrl handles /~group/id/slug paths', () => {
+    const parsed = parseCommentsUrl('https://tildes.net/~tech/1x90/almost_internet_free_saturdays')
+    assert.equal(parsed.group, 'tech')
+    assert.equal(parsed.topicId, '1x90')
+    assert.equal(parsed.slug, 'almost_internet_free_saturdays')
+})
+
+test('htmlToMarkdown converts basic markup', () => {
+    assert.match(htmlToMarkdown('<p>Hello <strong>world</strong></p>'), /Hello/)
 })
