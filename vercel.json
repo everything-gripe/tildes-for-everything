@@ -3,6 +3,12 @@
     "source": "/r/:subreddit/comments/:path*",
     "destination": "/comments/:path*?subreddit=:subreddit"
   }, {
+    "source": "/r/:group",
+    "destination": "/hot?group=:group"
+  }, {
+    "source": "/r/:group/",
+    "destination": "/hot?group=:group"
+  }, {
     "source": "/r/:group/:path*",
     "destination": "/:path*?group=:group"
   }, {
